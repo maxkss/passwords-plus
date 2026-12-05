@@ -8,6 +8,8 @@ public struct HostRelay: Sendable {
         func readPairingCode() async -> Result<String, CompanionError>
         func myEmails() async -> Result<[String], CompanionError>
         func availableUpdate() async -> String?
+        func extensionVersion() async -> String?
+        func installExtension() async -> String?
         func reportHelper(blocked: Bool) async -> Bool
     }
 
@@ -32,7 +34,9 @@ public struct HostRelay: Sendable {
             switch await agent.status() {
             case .success(let trusted):
                 let update = await agent.availableUpdate()
-                return HostResponse(ok: true, app: appVersion, update: update, accessibility: trusted)
+                let held = await agent.extensionVersion()
+                return HostResponse(
+                    ok: true, app: appVersion, update: update, extension: held, accessibility: trusted)
             case .failure(let error):
                 return .failure(error)
             }
@@ -45,6 +49,9 @@ public struct HostRelay: Sendable {
             }
         case .openApp:
             return HostResponse(ok: openApp())
+        case .installExtension:
+            let version = await agent.installExtension()
+            return HostResponse(ok: version != nil, extension: version)
         case .helperStatus:
             guard let blocked = request.blocked else {
                 return HostResponse(ok: false, message: "say whether it's blocked")

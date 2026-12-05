@@ -71,6 +71,21 @@ public final class XPCAgentClient: HostRelay.Agent, @unchecked Sendable {
         return (try? result.get()) ?? nil
     }
 
+    /// An agent from before this question doesn't answer it: no extension to speak of then.
+    public func extensionVersion() async -> String? {
+        let result: Result<String?, CompanionError> = await withAgent(timeout: Self.quick) { agent, finish in
+            agent.extensionVersion { version in finish(.success(version)) }
+        }
+        return (try? result.get()) ?? nil
+    }
+
+    public func installExtension() async -> String? {
+        let result: Result<String?, CompanionError> = await withAgent(timeout: Self.quick) { agent, finish in
+            agent.installExtension { version in finish(.success(version)) }
+        }
+        return (try? result.get()) ?? nil
+    }
+
     /// An agent from before this question doesn't answer it: nothing is recorded then.
     public func reportHelper(blocked: Bool) async -> Bool {
         let result: Result<Bool, CompanionError> = await withAgent(timeout: Self.quick) { agent, finish in

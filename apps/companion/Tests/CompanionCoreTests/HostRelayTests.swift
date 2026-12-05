@@ -8,11 +8,14 @@ private struct StubAgent: HostRelay.Agent {
     var codeResult: Result<String, CompanionError> = .success("123456")
     var emailsResult: Result<[String], CompanionError> = .success(["jane@example.com"])
     var update: String?
+    var held: String?
     var reported = Recorder()
     func status() async -> Result<Bool, CompanionError> { statusResult }
     func myEmails() async -> Result<[String], CompanionError> { emailsResult }
     func readPairingCode() async -> Result<String, CompanionError> { codeResult }
     func availableUpdate() async -> String? { update }
+    func extensionVersion() async -> String? { held }
+    func installExtension() async -> String? { held }
     func reportHelper(blocked: Bool) async -> Bool {
         reported.add(blocked ? "blocked" : "ok")
         return true
@@ -43,6 +46,18 @@ private func json(_ response: HostResponse) -> [String: Any] {
         let reply = json(await relay.handle(Data(#"{"type":"hello"}"#.utf8)))
         #expect(reply["app"] as? String == "1.1.0")
         #expect(reply["update"] as? String == "1.2.0")
+    }
+
+    @Test func helloReportsTheExtensionTheAppHolds() async {
+        let relay = HostRelay(agent: StubAgent(held: "1.4.0"))
+        #expect(json(await relay.handle(Data(#"{"type":"hello"}"#.utf8)))["extension"] as? String == "1.4.0")
+        let installed = json(await relay.handle(Data(#"{"type":"install-extension"}"#.utf8)))
+        #expect(installed["ok"] as? Bool == true)
+        #expect(installed["extension"] as? String == "1.4.0")
+        // an app that doesn't keep the extension has nothing to install
+        let without = HostRelay(agent: StubAgent())
+        #expect(json(await without.handle(Data(#"{"type":"hello"}"#.utf8)))["extension"] == nil)
+        #expect(json(await without.handle(Data(#"{"type":"install-extension"}"#.utf8)))["ok"] as? Bool == false)
     }
 
     @Test func relaysTheCode() async {

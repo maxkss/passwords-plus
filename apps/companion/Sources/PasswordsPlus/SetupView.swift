@@ -144,6 +144,8 @@ struct SetupView: View {
                 ) { model.requestContacts() }
             }
 
+            extensionSection
+
             if let error = model.lastError {
                 Text(error).foregroundStyle(.red).font(.callout)
             }
@@ -266,6 +268,8 @@ struct SetupView: View {
                 actionTitle: "Allow…"
             ) { model.requestContacts() }
 
+            extensionSection
+
             if let error = model.lastError {
                 Text(error).foregroundStyle(.red).font(.callout)
             }
@@ -278,6 +282,41 @@ struct SetupView: View {
             }
             Divider()
             UpdatesFooter(availableUpdate: model.availableUpdate)
+        }
+    }
+
+    /// The extension itself, for browsers that load it from a folder: they never update it, so the
+    /// app does (see `ExtensionUpdates`).
+    private var extensionSection: some View {
+        Section(title: "Extension") {
+            HStack(alignment: .top, spacing: 10) {
+                Image(systemName: model.extensionVersion == nil ? "circle" : "checkmark.circle.fill")
+                    .foregroundStyle(model.extensionVersion == nil ? Color.secondary : Color.green)
+                    .font(.title3)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(
+                        model.extensionVersion.map { "Keeps the extension up to date (now \($0))" }
+                            ?? "Keeps the extension up to date")
+                    Text(
+                        model.extensionVersion == nil
+                            ? "Browsers don't update an extension loaded from a folder. The app can download "
+                                + "it and install new versions for you. Chromium browsers only."
+                            : "Load this folder once: on your browser's Extensions page, turn on Developer "
+                                + "mode and drag the folder in. Remove a copy loaded from elsewhere first."
+                    )
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 8)
+                if model.extensionVersion == nil {
+                    Button(model.downloadingExtension ? "Downloading…" : "Download") { model.downloadExtension() }
+                        .disabled(model.downloadingExtension)
+                } else {
+                    Button("Show in Finder") { model.showExtension() }
+                }
+            }
+            .padding(.vertical, 8)
         }
     }
 

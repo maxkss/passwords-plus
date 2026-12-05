@@ -17,6 +17,14 @@ import Foundation
     /// A newer version of the app, if the agent has seen one in the appcast. It looks once a day.
     func availableUpdate(reply: @escaping @Sendable (_ version: String?) -> Void)
 
+    /// The newest version of the extension the app holds, if it keeps the extension up to date. It
+    /// looks for a newer release once a day, and downloads it to wait beside the folder.
+    func extensionVersion(reply: @escaping @Sendable (_ version: String?) -> Void)
+
+    /// Puts the waiting version of the extension into the folder browsers load it from. Replies with
+    /// the version the folder holds afterwards.
+    func installExtension(reply: @escaping @Sendable (_ version: String?) -> Void)
+
     /// Records whether macOS lets Apple's helper start in the caller's browser, as its extension
     /// saw. Replies false when the caller isn't running under a known browser.
     func reportHelper(blocked: Bool, reply: @escaping @Sendable (_ recorded: Bool) -> Void)

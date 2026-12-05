@@ -13,6 +13,8 @@ public struct HostRequest: Codable, Equatable, Sendable {
         case openApp = "open-app"
         /// Whether macOS lets Apple's helper start in the caller's browser, for the app's list.
         case helperStatus = "helper-status"
+        /// Puts the newest extension the app has downloaded into the folder browsers load it from.
+        case installExtension = "install-extension"
     }
 
     public var type: Kind
@@ -33,6 +35,9 @@ public struct HostResponse: Codable, Equatable, Sendable {
     public var app: String?
     /// A newer version of the app that's out, on hello.
     public var update: String?
+    /// The newest version of the extension the app holds, on hello and install-extension. Only when
+    /// the app keeps the extension up to date (see `ExtensionUpdates`).
+    public var `extension`: String?
     public var code: String?
     public var accessibility: Bool?
     public var emails: [String]?
@@ -40,8 +45,8 @@ public struct HostResponse: Codable, Equatable, Sendable {
     public var message: String?
 
     /// 1: hello, read-code. 2: adds my-emails. 3: adds open-app. 4: hello adds app and update.
-    /// 5: adds helper-status.
-    public static let protocolVersion = 5
+    /// 5: adds helper-status. 6: hello adds extension; adds install-extension.
+    public static let protocolVersion = 6
 
     public static func failure(_ error: CompanionError) -> HostResponse {
         HostResponse(ok: false, error: error, message: error.message)

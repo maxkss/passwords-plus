@@ -22,6 +22,9 @@ public enum Identity {
     public static let extensionID = "dldapmofalpjbidlgmmjkiikhhckemlo"
     public static let firefoxExtensionID = "passwords-plus@maxkss.github.io"
 
+    /// The GitHub repository whose releases the app downloads the extension from.
+    public static let repository = "maxkss/passwords-plus"
+
     public static let helperPath =
         "/System/Cryptexes/App/System/Library/CoreServices/PasswordManagerBrowserExtensionHelper.app/Contents/MacOS/PasswordManagerBrowserExtensionHelper"
     /// What Apple's helper must satisfy before we read anything from its windows.

@@ -1,3 +1,4 @@
+import AppKit
 import ApplicationServices
 import CompanionCore
 import Foundation
@@ -22,6 +23,9 @@ final class SetupModel {
     private(set) var contactsAllowed = false
     /// A newer version the agent has seen in the appcast.
     private(set) var availableUpdate: String?
+    /// The version of the extension in the app's folder, once the user has downloaded it here.
+    private(set) var extensionVersion: String?
+    private(set) var downloadingExtension = false
     private(set) var lastError: String?
 
     private let agent = SMAppService.agent(plistName: Identity.agentPlistName)
@@ -124,6 +128,29 @@ final class SetupModel {
         accessibilityTrusted = AXIsProcessTrusted()
         contactsAllowed = ContactCard.allowed
         availableUpdate = AppInfo.availableUpdate
+        extensionVersion = ExtensionUpdater.shared.installed
+    }
+
+    /// Downloads the extension into the app's folder and shows it, to load in a browser. From then
+    /// on the agent keeps it up to date.
+    func downloadExtension() {
+        guard !downloadingExtension else { return }
+        downloadingExtension = true
+        Task {
+            do {
+                _ = try await ExtensionUpdater.shared.install()
+                lastError = nil
+                showExtension()
+            } catch {
+                lastError = "Couldn't download the extension. \(error.localizedDescription)"
+            }
+            downloadingExtension = false
+            refresh()
+        }
+    }
+
+    func showExtension() {
+        NSWorkspace.shared.activateFileViewerSelecting([ExtensionUpdater.shared.folder])
     }
 
     /// The setup's Connect: every installed browser, including ones disconnected before.

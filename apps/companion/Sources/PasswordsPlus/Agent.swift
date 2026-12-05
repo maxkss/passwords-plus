@@ -82,6 +82,17 @@ final class AgentSession: NSObject, CompanionAgentProtocol, @unchecked Sendable 
         reply(UpdateCheck.shared.available())
     }
 
+    func extensionVersion(reply: @escaping @Sendable (String?) -> Void) {
+        IdleExit.shared.touch()
+        reply(ExtensionUpdater.shared.newest())
+    }
+
+    func installExtension(reply: @escaping @Sendable (String?) -> Void) {
+        IdleExit.shared.touch()
+        // only ever a version this app downloaded and checked, so it doesn't matter who asks
+        reply(ExtensionUpdater.shared.promote())
+    }
+
     func reportHelper(blocked: Bool, reply: @escaping @Sendable (Bool) -> Void) {
         IdleExit.shared.touch()
         // The host's parent is the browser. Not Processes.browser(behind:): it needs a running copy
