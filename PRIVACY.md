@@ -11,6 +11,7 @@ Passwords Plus (the browser extension and the optional Mac companion app) handle
 - **Settings.** Your settings (for example, whether to show suggestions in login fields) are saved in the browser's extension storage on your device.
 - **Hide My Email (only if you turn it on).** The extension asks iCloud, using your icloud.com sign-in in that browser, for your Hide My Email addresses and creates new ones when you ask. It sends iCloud the site's hostname as the new address's label, as Safari does. The extension keeps temporary service information and site-specific alias suggestions in memory. It does not save them to disk. Your iCloud session cookies authenticate these requests to Apple. In Firefox, enabling this feature requests optional data permissions; revoking them prevents further iCloud requests.
 - **Your email addresses (companion app only, if you allow Contacts).** The companion app reads the emails on your own contact card and passes them to the extension on your Mac, which shows them in email fields. They're kept in memory for ten minutes and are not saved to disk by the companion. Choosing an address fills it into the website’s form.
+- **Extension updates (companion app only, if you download the extension in it).** The app then asks GitHub for this project's releases, at most once a day, and downloads newer ones. The requests carry nothing about you or your browsing.
 - **The pairing code (companion app only).** After you confirm with Touch ID, the companion app reads the 6-digit code from Apple's pairing window and passes it to the extension on your Mac. It isn't stored.
 
 ## What it doesn't do
@@ -24,4 +25,4 @@ Passwords Plus (the browser extension and the optional Mac companion app) handle
 
 Questions: open an issue at https://github.com/maxkss/passwords-plus. For security reports, see [SECURITY.md](SECURITY.md).
 
-Last updated: October 2026.
+Last updated: December 2026.

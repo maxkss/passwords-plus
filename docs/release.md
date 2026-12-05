@@ -20,7 +20,8 @@ When an extension release is due, CI:
 1. sets the version in the checkout,
 2. builds and zips the Chromium and Firefox packages, plus reviewer source,
 3. creates the `extension-vX.Y.Z` tag and a GitHub release with notes and the zips,
-4. attests build provenance for the zips (`gh attestation verify <zip> -R maxkss/passwords-plus`).
+4. attests build provenance for the zips (`gh attestation verify <zip> -R maxkss/passwords-plus`),
+5. submits the Chromium zip to the Chrome Web Store (API v2, service account), only once the repository variable `STORE_SUBMIT` is `true`. It needs the variable `CHROME_EXTENSION_ID` (the store item's ID) and the secrets `CHROME_PUBLISHER_ID`, `CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL` and `CHROME_SERVICE_ACCOUNT_PRIVATE_KEY`. Until then, upload `.output/store/passwords-plus-<version>-chrome.zip` in the [developer dashboard](https://chrome.google.com/webstore/devconsole) by hand. The store reviews every version before it reaches anyone; installed extensions then update by themselves. The listing's text is in [store-listing.md](store-listing.md).
 
 This fork doesn't submit to the browser stores. Mac apps that keep the extension up to date download the Chromium zip from the release within a day (see [companion.md](companion.md#keeping-the-extension-up-to-date)). They find it by the tag `extension-vX.Y.Z` and the file name `passwords-plus-X.Y.Z-chrome.zip`, so keep both.
 
