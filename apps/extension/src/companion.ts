@@ -28,6 +28,8 @@ interface HostResponse {
   version?: number;
   /** On hello: a newer app version that's out. */
   update?: string;
+  /** On hello and install-extension: the newest extension the app holds, if it keeps one. */
+  extension?: string;
   code?: string;
   emails?: string[];
   accessibility?: boolean;
@@ -68,7 +70,9 @@ function within<T>(promise: Promise<T>, ms: number): Promise<T> {
 }
 
 export class Companion {
-  #cached: { state: CompanionState; update: CompanionUpdate | undefined; at: number } | undefined;
+  #cached:
+    | { state: CompanionState; update: CompanionUpdate | undefined; extension?: string | undefined; at: number }
+    | undefined;
 
   constructor(
     private readonly sendNative: SendNative = (host, message) =>
@@ -88,10 +92,25 @@ export class Companion {
     return (await this.#hello()).update;
   }
 
+  /**
+   * The newest version of the extension the app holds, when it keeps this browser's copy up to date
+   * (see AppKeptCopy in src/updates.ts). Shares state()'s cache.
+   */
+  async extensionVersion(): Promise<string | undefined> {
+    return (await this.#hello()).extension;
+  }
+
+  /** Has the app put the version it holds into the folder the extension is loaded from. */
+  async installExtension(): Promise<void> {
+    this.#cached = undefined;
+    await within(this.sendNative(COMPANION_HOST, { type: "install-extension" }), QUICK_MS);
+  }
+
   async #hello() {
     if (this.#cached && this.now() - this.#cached.at < STATE_TTL_MS) return this.#cached;
     let state: CompanionState;
     let update: CompanionUpdate | undefined;
+    let extension: string | undefined;
     if (!(await this.available())) {
       this.#cached = { state: "unavailable", update: undefined, at: this.now() };
       return this.#cached;
@@ -103,12 +122,13 @@ export class Companion {
       state = reply?.ok ? (reply.accessibility ? "ready" : "needs-setup") : "needs-setup";
       if (reply?.ok && (reply.version ?? 1) < UPDATES_VERSION) update = { how: "download" };
       else if (reply?.ok && typeof reply.update === "string") update = { how: "app", version: reply.update };
+      if (reply?.ok && typeof reply.extension === "string") extension = reply.extension;
     } catch (error) {
       // no answer in time: installed, but its agent isn't running properly
       // otherwise the host isn't registered: the app isn't installed, or its setup didn't run
       state = (error as { code?: string }).code === "timeout" ? "needs-setup" : "not-installed";
     }
-    this.#cached = { state, update, at: this.now() };
+    this.#cached = { state, update, extension, at: this.now() };
     return this.#cached;
   }
 

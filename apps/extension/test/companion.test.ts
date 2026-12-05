@@ -54,6 +54,18 @@ describe("Companion", () => {
     expect(host.calls).toHaveLength(2);
   });
 
+  it("passes on the extension version the app holds, and asks it to install that", async () => {
+    const host = fakeHost(({ type }) =>
+      type === "hello" ? { ok: true, version: 6, extension: "1.4.0", accessibility: true } : { ok: true },
+    );
+    const companion = new Companion(host.send);
+    expect(await companion.extensionVersion()).toBe("1.4.0");
+    await companion.installExtension();
+    expect(host.calls.map((call) => call.message.type)).toEqual(["hello", "install-extension"]);
+    // an app that doesn't keep the extension says nothing
+    expect(await new Companion(fakeHost(() => ({ ok: true, version: 5 })).send).extensionVersion()).toBeUndefined();
+  });
+
   it("passes on an update the app has seen, from the same hello", async () => {
     const host = fakeHost(() => ({ ok: true, version: 4, app: "1.1.0", update: "1.2.0", accessibility: true }));
     const companion = new Companion(host.send);

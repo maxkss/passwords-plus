@@ -81,6 +81,35 @@ If the agent won't start, `launchctl print gui/$(id -u)/io.github.maxkss.passwor
 
 Signed releases: `scripts/bundle.sh --version 1.2.3 --sign "Developer ID Application: …"`, then notarize. See [release.md](release.md).
 
+## Keeping the extension up to date
+
+This fork isn't in the browser stores, and a browser never updates an extension loaded from a folder. The app can do it instead, for Chromium browsers:
+
+1. In the app's window, under **Extension**, click **Download**. The app downloads the newest `extension-v*` release into `~/Library/Application Support/Passwords Plus/Extension` and shows the folder in Finder.
+2. In the browser, open the Extensions page (`chrome://extensions`), turn on **Developer mode**, remove a copy of Passwords Plus loaded from elsewhere, and drag the folder in.
+
+From then on, new versions install themselves:
+
+- The agent looks at this repository's releases on GitHub at most once a day (when the extension talks to it) and downloads a newer one to wait beside the folder. It doesn't touch the folder itself: swapping the files under a running extension would mix two versions.
+- The extension asks the app which version it holds. When that's newer, it waits for a moment that costs nothing (locked, or a day later, your next break), asks the app to put the new version in the folder, and restarts itself. While unlocked, the popup offers **Update** to do it now. It's the same as for a store update.
+- Other browsers loading the same folder find the new version there and restart the same way.
+
+What the app checks before a download can become the next version:
+
+- It comes from `github.com/maxkss/passwords-plus/releases/download/…`, over HTTPS, and matches the SHA-256 GitHub lists for the file.
+- Its manifest key gives this fork's extension ID, and its version is the release's.
+- It's newer than what the app holds. It never goes back to an older version.
+- It holds only plain files, no links.
+
+The download isn't signed with a key of our own, so it's trusted as much as a zip downloaded from the releases page by hand. See the [threat model](threat-model.md).
+
+Things to know:
+
+- **Developer mode has to stay on.** Chromium turns extensions loaded from a folder off without it.
+- The extension knows the app keeps its folder from `install.json` in it (`{"updates":"app"}`). A copy loaded from anywhere else, such as a build folder, never updates this way.
+- To stop the updates, remove the extension from the browser and delete the folder. The agent only keeps a folder that's there.
+- Firefox isn't covered: it needs add-ons signed by Mozilla.
+
 ## Known limits
 
 - macOS reports Apple's helper at its real location (`/System/Volumes/Preboot/Cryptexes/…`), behind the `/System/Cryptexes` link. Both are accepted; the code-signature check is what matters.

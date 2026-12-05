@@ -22,7 +22,7 @@ When an extension release is due, CI:
 3. creates the `extension-vX.Y.Z` tag and a GitHub release with notes and the zips,
 4. attests build provenance for the zips (`gh attestation verify <zip> -R maxkss/passwords-plus`).
 
-This fork doesn't submit to the browser stores.
+This fork doesn't submit to the browser stores. Mac apps that keep the extension up to date download the Chromium zip from the release within a day (see [companion.md](companion.md#keeping-the-extension-up-to-date)). They find it by the tag `extension-vX.Y.Z` and the file name `passwords-plus-X.Y.Z-chrome.zip`, so keep both.
 
 The Chromium extension ID is `dldapmofalpjbidlgmmjkiikhhckemlo`. Its public key is the manifest `key` in `apps/extension/src/config.ts`, so every unpacked install gets this ID; the setup script and companion allow it. Chrome rejects that field on store upload, so `.output/store/` has a copy without it. If the identity ever changes, update the extension config, setup script, companion identity and tests together.
 

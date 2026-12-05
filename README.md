@@ -41,7 +41,7 @@ also, Apple's extension **doesn't** suggest passwords when signing up!
 
 ## Installation
 
-This personal fork isn't in the browser stores. Download `passwords-plus-<version>-chrome.zip` from the [latest release](https://github.com/maxkss/passwords-plus/releases/latest), unzip it, open `chrome://extensions`, turn on **Developer mode** and choose **Load unpacked**. Manual installs don't support auto updates (similar steps for FF)
+This personal fork isn't in the browser stores. Download `passwords-plus-<version>-chrome.zip` from the [latest release](https://github.com/maxkss/passwords-plus/releases/latest), unzip it, open `chrome://extensions`, turn on **Developer mode** and choose **Load unpacked**. Manual installs don't update themselves (similar steps for FF). On a Mac, the [companion app](docs/companion.md#keeping-the-extension-up-to-date) can do it for Chromium browsers: click **Download** under Extension in the app and load the folder it shows instead
 
 ### Connect to apple passwords
 

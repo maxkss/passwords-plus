@@ -12,7 +12,7 @@ import { BRIDGE_HOST, COMPANION_HOST, EXTENSION_ID } from "../src/config.ts";
 process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = "1";
 
 export const PAIRING_CODE = "246810";
-const extensionPath = resolve(import.meta.dirname, "../.output/chrome-mv3");
+export const extensionPath = resolve(import.meta.dirname, "../.output/chrome-mv3");
 const fakeHelper = resolve(import.meta.dirname, "../../../packages/fake-helper/src/main.ts");
 const fakeCompanion = resolve(import.meta.dirname, "../../../packages/fake-helper/src/companion-main.ts");
 

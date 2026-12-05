@@ -41,10 +41,11 @@ import { waitForLogin } from "@/src/passwords/wait-for-login.ts";
 import { platform } from "@/src/platform.ts";
 import { Session } from "@/src/session/session.ts";
 import { toolbarAction } from "@/src/toolbar.ts";
-import { PendingUpdate } from "@/src/updates.ts";
+import { AppKeptCopy, PendingUpdate } from "@/src/updates.ts";
 import { fillableUrl, frameOriginToFill, isAppleSignInFrame, sameFillableOrigin } from "@/src/url-policy.ts";
 
 const KEEP_ALIVE = "keep-alive";
+const COPY_CHECK = "copy-check";
 
 /**
  * A tab id for our own lookups. Around a save the helper sends the real tab unrequested updates
@@ -198,9 +199,41 @@ export default defineBackground(() => {
   // (Firefox on macOS reports no screen lock, so an hour away counts too).
   const updates = new PendingUpdate({
     busy: () => session.status.state === "unlocked" || session.status.state === "awaiting-code",
-    restart: () => browser.runtime.reload(),
+    restart: () => void restart(),
   });
   browser.runtime.onUpdateAvailable.addListener(({ version }) => updates.available(version));
+
+  // A copy loaded from the Mac app's folder gets its new versions from the app, since browsers
+  // don't update an extension loaded from a folder (see AppKeptCopy).
+  const copy = new AppKeptCopy({
+    running: browser.runtime.getManifest().version,
+    // from the folder itself (the path is relative to this worker): an unpacked extension's files
+    // aren't cached
+    read: async (file) => (await fetch(file, { cache: "no-store" })).json(),
+    held: () => companion.extensionVersion(),
+    install: () => companion.installExtension(),
+    reload: () => browser.runtime.reload(),
+  });
+
+  async function restart() {
+    if (!(await copy.kept())) browser.runtime.reload();
+    // the version the app offered never reached this folder: nothing to restart for
+    else if (!(await copy.install())) updates.withdraw();
+  }
+
+  /** Looks for a version the app has: when the extension starts, a few times a day, and with the popup. */
+  async function lookForNewCopy() {
+    const version = await copy.newer();
+    if (version) updates.available(version);
+  }
+  void copy.kept().then((kept) => {
+    if (!kept) return;
+    void browser.alarms.create(COPY_CHECK, { periodInMinutes: 3 * 60 });
+    void lookForNewCopy();
+  });
+  browser.alarms.onAlarm.addListener(({ name }) => {
+    if (name === COPY_CHECK) void lookForNewCopy();
+  });
   session.onChange(() => updates.applyIfHarmless());
   browser.idle.setDetectionInterval(60 * 60);
 
@@ -241,6 +274,7 @@ export default defineBackground(() => {
 
   /** Status plus whether the companion app can unlock with Touch ID. */
   async function fullStatus(): Promise<Status> {
+    await lookForNewCopy().catch(() => {});
     const base = status();
     if (base.state === "no-helper" || base.state === "blocked") return base;
     const state = await companion.state();
