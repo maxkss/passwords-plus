@@ -18,8 +18,10 @@ public enum Identity {
     /// Native host that reaches Apple's helper (what setup-mac.sh writes).
     public static let bridgeHost = "io.github.maxkss.passwordsplus.bridge"
 
-    /// Our Chromium extension ID, shared by store and unpacked installations.
+    /// The Chromium extension ID of unpacked installations: the one the manifest key gives.
     public static let extensionID = "dldapmofalpjbidlgmmjkiikhhckemlo"
+    /// The ID the Chrome Web Store gave its item. Store packages carry no key.
+    public static let storeExtensionID = "hmjlkddabiimfaenbbnoddeecnjnfjpa"
     public static let firefoxExtensionID = "passwords-plus@maxkss.github.io"
 
     /// The GitHub repository whose releases the app downloads the extension from.

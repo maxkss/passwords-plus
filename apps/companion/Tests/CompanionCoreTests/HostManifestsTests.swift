@@ -34,7 +34,11 @@ func makeBrowserFolder(_ path: String, in support: URL) throws {
                 with: Data(contentsOf: chrome.appendingPathComponent("io.github.maxkss.passwordsplus.bridge.json")))
             as? [String: Any]
         #expect(bridge?["path"] as? String == Identity.helperPath)
-        #expect(bridge?["allowed_origins"] as? [String] == ["chrome-extension://dldapmofalpjbidlgmmjkiikhhckemlo/"])
+        #expect(
+            bridge?["allowed_origins"] as? [String] == [
+                "chrome-extension://dldapmofalpjbidlgmmjkiikhhckemlo/",
+                "chrome-extension://hmjlkddabiimfaenbbnoddeecnjnfjpa/",
+            ])
         #expect(!FileManager.default.fileExists(atPath: support.appendingPathComponent("Chromium").path))
     }
 
@@ -112,12 +116,16 @@ func makeBrowserFolder(_ path: String, in support: URL) throws {
         }
     }
 
-    @Test func bothChromiumHostsAllowOnlyOurExtension() {
+    @Test func bothChromiumHostsAllowOnlyOurExtensions() {
         let chrome = HostManifests.browsers[0]
         let manifests = HostManifests.manifests(for: chrome, hostPath: "/h")
         #expect(manifests.count == 2)
         for manifest in manifests {
-            #expect(manifest.allowedOrigins == ["chrome-extension://dldapmofalpjbidlgmmjkiikhhckemlo/"])
+            #expect(
+                manifest.allowedOrigins == [
+                    "chrome-extension://dldapmofalpjbidlgmmjkiikhhckemlo/",
+                    "chrome-extension://hmjlkddabiimfaenbbnoddeecnjnfjpa/",
+                ])
             #expect(manifest.allowedExtensions == nil)
         }
     }

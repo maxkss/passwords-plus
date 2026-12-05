@@ -120,12 +120,12 @@ public enum HostManifests {
                     name: Identity.bridgeHost,
                     description: "Passwords Plus: Apple's password helper",
                     path: Identity.helperPath,
-                    allowedOrigins: [origin(Identity.extensionID)]),
+                    allowedOrigins: chromiumOrigins),
                 HostManifest(
                     name: Identity.companionHost,
                     description: "Passwords Plus: Touch ID companion",
                     path: hostPath,
-                    allowedOrigins: [origin(Identity.extensionID)]),
+                    allowedOrigins: chromiumOrigins),
             ]
         case .firefox:
             return [
@@ -142,6 +142,9 @@ public enum HostManifests {
             ]
         }
     }
+
+    /// The unpacked extension and the Chrome Web Store item: the only callers either host accepts.
+    private static let chromiumOrigins = [origin(Identity.extensionID), origin(Identity.storeExtensionID)]
 
     private static func origin(_ id: String) -> String { "chrome-extension://\(id)/" }
 
