@@ -6,7 +6,7 @@
 # pairing and encryption. It changes nothing else and needs no admin rights.
 #
 # Usage, in PowerShell:
-#   irm https://github.com/maxkss/better-passwords-extension/raw/main/scripts/setup-windows.ps1 | iex
+#   irm https://github.com/maxkss/passwords-plus/raw/main/scripts/setup-windows.ps1 | iex
 # or, from a downloaded copy:
 #   powershell -ExecutionPolicy Bypass -File setup-windows.ps1 [-Uninstall] [-ExtensionId ID] [-HelperPath EXE]
 #   -ExtensionId  also allow another Chromium extension ID (e.g. a local build)

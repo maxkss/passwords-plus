@@ -24,7 +24,7 @@ if [ -n "$identity" ]; then
     : "${NOTARY_ISSUER:?}"
 fi
 
-repo="https://github.com/maxkss/better-passwords-extension"
+repo="https://github.com/maxkss/passwords-plus"
 app="dist/Passwords Plus.app"
 updates="dist/updates"
 dmg="$updates/passwords-plus-$version-mac.dmg"

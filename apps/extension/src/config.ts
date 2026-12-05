@@ -3,7 +3,7 @@
 export const DISPLAY_NAME = "Passwords Plus";
 export const STORE_TITLE = "Passwords Plus - for Apple Passwords";
 
-export const REPO_URL = "https://github.com/maxkss/better-passwords-extension";
+export const REPO_URL = "https://github.com/maxkss/passwords-plus";
 export const SETUP_COMMAND = `curl -fsSL ${REPO_URL}/raw/main/scripts/setup-mac.sh | sh`;
 /** The same setup on Windows, for PowerShell. */
 export const WINDOWS_SETUP_COMMAND = `irm ${REPO_URL}/raw/main/scripts/setup-windows.ps1 | iex`;

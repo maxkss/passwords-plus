@@ -282,7 +282,7 @@ struct SetupView: View {
     }
 
     private let browserRequest =
-        "https://github.com/maxkss/better-passwords-extension/issues/new?template=browser.yml"
+        "https://github.com/maxkss/passwords-plus/issues/new?template=browser.yml"
 
     /// Markdown: Step renders the link.
     private var browsersDetail: String {

@@ -20,7 +20,7 @@ When an extension release is due, CI:
 1. sets the version in the checkout,
 2. builds and zips the Chromium and Firefox packages, plus reviewer source,
 3. creates the `extension-vX.Y.Z` tag and a GitHub release with notes and the zips,
-4. attests build provenance for the zips (`gh attestation verify <zip> -R maxkss/better-passwords-extension`).
+4. attests build provenance for the zips (`gh attestation verify <zip> -R maxkss/passwords-plus`).
 
 This fork doesn't submit to the browser stores.
 
