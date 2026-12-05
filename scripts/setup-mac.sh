@@ -14,7 +14,8 @@ set -eu
 
 HOST="io.github.maxkss.passwordsplus.bridge"
 HELPER="/System/Cryptexes/App/System/Library/CoreServices/PasswordManagerBrowserExtensionHelper.app/Contents/MacOS/PasswordManagerBrowserExtensionHelper"
-CHROMIUM_IDS="dldapmofalpjbidlgmmjkiikhhckemlo"
+# The unpacked extension, then the Chrome Web Store item.
+CHROMIUM_IDS="dldapmofalpjbidlgmmjkiikhhckemlo hmjlkddabiimfaenbbnoddeecnjnfjpa"
 FIREFOX_ID="passwords-plus@maxkss.github.io"
 SUPPORT="$HOME/Library/Application Support"
 

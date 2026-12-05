@@ -6,6 +6,8 @@ Screenshots and promotional art: [store-media.md](store-media.md). Reviewer buil
 
 The listing is **unlisted**: anyone with the link can install it, but it doesn't show up in search. That's enough for updates to reach installed browsers.
 
+Item ID: `hmjlkddabiimfaenbbnoddeecnjnfjpa`, so the link is `https://chromewebstore.google.com/detail/hmjlkddabiimfaenbbnoddeecnjnfjpa`. Publisher: Chiro.
+
 ## Name
 
 The manifest's name, `STORE_TITLE` in `apps/extension/src/config.ts`: **Passwords Plus - for Apple Passwords**. Apple Passwords, iCloud and Touch ID are named as what the extension works with, never as its maker. The listing says "Not affiliated with or endorsed by Apple Inc."
@@ -62,3 +64,7 @@ Category: Tools (Workflow & Planning has no better fit). Language: English.
 **Data usage:** Authentication information (usernames and passwords), personally identifiable information (email addresses) and web history (the address of the current site, to look up its logins). Not sold, not used for anything but the single purpose, not used for creditworthiness. Lookup and filling are local; opt-in Hide My Email sends requests and site labels to the user's own iCloud account.
 
 **Privacy policy:** `https://github.com/maxkss/passwords-plus/blob/main/PRIVACY.md`
+
+## Distribution
+
+Free, unlisted, all regions. Homepage `https://github.com/maxkss/passwords-plus`, support `https://github.com/maxkss/passwords-plus/issues`.

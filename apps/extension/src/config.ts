@@ -24,7 +24,8 @@ export const HELPER_PATH =
 
 /**
  * This fork's own public key, so every unpacked build gets the same extension ID (EXTENSION_ID),
- * which the native host manifests allow. Store ZIPs omit the key field.
+ * which the native host manifests allow. Store ZIPs omit the key field, so the Chrome Web Store
+ * item has its own ID, which the manifests allow too (docs/release.md).
  */
 export const EXTENSION_PUBLIC_KEY =
   "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4UzIAcUywMEzpDBGPrIMuPdG10YU0v97DXfu09GWlKIwkyUS8TyWPmoD8RMu6qm6NNiNDy9sHQCP/K2nhtD2fzDyBvBd5Lc2n3PSzBcjjsWlzqWujgFgDjho86VbbbX4nYgm0NRlhrFeTiCX9qymUPclx+iSTHKBwhGCO0Y8nFdpJO2UPzCqOhTb/5VlhOVwgBipivdZL6ksT4e2a6e8AXOtyIBAwMuMz7SDuS0h+sNHhZ1GG2YLJ3V39LM79MbcHrW6kbV1Ju1fIu3bhA8SIeCynFtBeuyqvZqwPg95SwdrUCe3nZBJV5Ng9VBci0FEfdTo1FnF4VapHsF2azFwhwIDAQAB";

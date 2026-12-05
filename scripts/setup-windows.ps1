@@ -26,7 +26,8 @@ function Invoke-PasswordsPlusSetup([bool]$Uninstall, [string[]]$ExtensionId, [st
     $ErrorActionPreference = "Stop"
 
     $hostName = "io.github.maxkss.passwordsplus.bridge"
-    $chromiumIds = @("dldapmofalpjbidlgmmjkiikhhckemlo") + $ExtensionId
+    # The unpacked extension, then the Chrome Web Store item.
+    $chromiumIds = @("dldapmofalpjbidlgmmjkiikhhckemlo", "hmjlkddabiimfaenbbnoddeecnjnfjpa") + $ExtensionId
     $firefoxId = "passwords-plus@maxkss.github.io"
     $manifestDir = Join-Path $env:LOCALAPPDATA "Passwords Plus\NativeMessagingHosts"
     $chromiumManifest = Join-Path $manifestDir "$hostName.json"
